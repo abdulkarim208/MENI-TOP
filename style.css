@@ -1,0 +1,208 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #090914;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding: 50px 20px;
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+    text-align: center;
+}
+
+h1 {
+    font-size: 55px;
+    color: #b58aff;
+    margin-bottom: 15px;
+}
+
+p {
+    color: #aaa;
+    font-size: 18px;
+    margin-bottom: 35px;
+}
+
+.form-box {
+    background: #171729;
+    border: 1px solid #393052;
+    border-radius: 20px;
+    padding: 35px;
+    text-align: left;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+input {
+    width: 100%;
+    padding: 16px;
+    background: #25253b;
+    border: 1px solid #51416f;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #a66cff;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 25px;
+    background: linear-gradient(90deg, #783cff, #b04cff);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 40px;
+    }
+
+    .form-box {
+        padding: 22px;
+    }
+}
+
+#ism {
+    margin-bottom: 30px;
+}
+
+#savollar {
+    margin-top: 25px;
+}
+
+.savol-karta {
+    margin-bottom: 35px;
+}
+
+/* Javob variantlari */
+
+.javob-variant {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    margin: 15px 0;
+    cursor: pointer;
+}
+
+.javob-variant input[type="radio"] {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    flex-shrink: 0;
+    padding: 0;
+    margin: 0;
+    border: 2px solid #888;
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+}
+
+.javob-variant input[type="radio"]:checked {
+    border-color: #00bfff;
+    background: #00bfff;
+    box-shadow: 0 0 8px #00bfff;
+}
+
+.javob-variant input[type="radio"]:checked::after {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    top: 4px;
+    left: 4px;
+}
+
+/* Natija oynasi */
+
+#natija {
+    text-align: center;
+}
+
+.natija-faol {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.natija-oyna {
+    width: 100%;
+    max-width: 420px;
+    padding: 35px 25px;
+    background: linear-gradient(145deg, #252044, #171729);
+    border: 1px solid #9b65ff;
+    border-radius: 25px;
+    box-shadow: 0 0 35px #783cff66;
+    animation: paydoBolish 0.5s ease;
+}
+
+.kubok {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.natija-oyna h2 {
+    color: #c5a2ff;
+    font-size: 25px;
+}
+
+.ball {
+    font-size: 55px;
+    font-weight: bold;
+    color: #ffffff;
+    margin: 20px 0;
+}
+
+.natija-oyna p {
+    color: #ccc;
+    margin-bottom: 10px;
+}
+
+@keyframes paydoBolish {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
