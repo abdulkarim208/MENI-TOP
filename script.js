@@ -92,74 +92,86 @@ savollar.forEach((savol, index) => {
     joy.appendChild(karta);
 });
 
-document.getElementById("saqlash").addEventListener("click", async function() {
-    const ism = document.getElementById("ism").value.trim();
+document.getElementById("saqlash").addEventListener("click", async function () {
+    const ismInput = document.getElementById("ism");
+    const tugma = document.getElementById("saqlash");
+    const xabar = document.getElementById("xabar");
+    const ism = ismInput.value.trim();
 
     if (ism === "") {
         alert("Ismingni kirit!");
+        ismInput.focus();
+        return;
+    }
+
+    if (!window.supabase) {
+        xabar.textContent = "Xatolik: Supabase kutubxonasi yuklanmadi. Internet aloqasini tekshiring.";
         return;
     }
 
     const yangiSavollar = [];
 
-    savollar.forEach((savol, index) => {
-        const matn = document.getElementById(`savol${index}`).value;
+    for (let index = 0; index < savollar.length; index++) {
+        const matnInput = document.getElementById(`savol${index}`);
+        const matn = matnInput.value.trim();
 
         const variantlar = [
-            document.getElementById(`variant${index}_0`).value,
-            document.getElementById(`variant${index}_1`).value,
-            document.getElementById(`variant${index}_2`).value
+            document.getElementById(`variant${index}_0`).value.trim(),
+            document.getElementById(`variant${index}_1`).value.trim(),
+            document.getElementById(`variant${index}_2`).value.trim()
         ];
 
-        const tanlov = document.querySelector(
-            `input[name="togri${index}"]:checked`
-        );
+        const tanlov = document.querySelector(`input[name="togri${index}"]:checked`);
 
-        if (!tanlov || !matn.trim() || variantlar.some(v => !v.trim())) {
+        if (!matn || variantlar.some(v => v === "") || !tanlov) {
             alert(`${index + 1}-savolni to'liq to'ldir!`);
+            matnInput.focus();
             return;
         }
 
         yangiSavollar.push({
             savol: matn,
-            variantlar: variantlar,
+            variantlar,
             togri: Number(tanlov.value)
         });
-    });
-
-    if (yangiSavollar.length !== 10) return;
-
-    const tugma = document.getElementById("saqlash");
-    const xabar = document.getElementById("xabar");
+    }
 
     tugma.disabled = true;
     xabar.textContent = "Saqlanmoqda...";
 
-    const { data, error } = await supabase
-        .from("testlar")
-        .insert({
-            ism: ism,
-            savollar: yangiSavollar
-        })
-        .select("id")
-        .single();
+    try {
+        const { data, error } = await supabase
+            .from("testlar")
+            .insert([{ ism, savollar: yangiSavollar }])
+            .select("id")
+            .single();
 
-    tugma.disabled = false;
+        if (error) {
+            console.error("Supabase xatosi:", error);
+            xabar.textContent = "Saqlanmadi: " + error.message;
+            return;
+        }
 
-    if (error) {
-        xabar.textContent = "Xatolik: " + error.message;
-        return;
+        if (!data?.id) {
+            xabar.textContent = "Saqlanmadi: test ID olinmadi.";
+            return;
+        }
+
+        const testHavola = new URL("test.html", window.location.href);
+        testHavola.searchParams.set("id", data.id);
+
+        xabar.textContent = "Testing muvaffaqiyatli yaratildi! Havolang: ";
+
+        const havola = document.createElement("a");
+        havola.href = testHavola.href;
+        havola.textContent = testHavola.href;
+        havola.target = "_blank";
+
+        xabar.appendChild(havola);
+    } catch (xato) {
+        console.error("Saqlash xatosi:", xato);
+        xabar.textContent = "Saqlanmadi: " + (xato.message || "Tarmoq yoki server bilan aloqa xatosi.");
+    } finally {
+        tugma.disabled = false;
     }
-
-    const testHavola = new URL("test.html", window.location.href);
-    testHavola.searchParams.set("id", data.id);
-
-    xabar.textContent = "Testing muvaffaqiyatli yaratildi! Havolang: ";
-
-    const havola = document.createElement("a");
-    havola.href = testHavola.href;
-    havola.textContent = testHavola.href;
-    havola.target = "_blank";
-
-    xabar.appendChild(havola);
 });
